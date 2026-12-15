@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy Overview — Interactive 3D Atlas</title>
+    <meta name="description"
+        content="Explore a full-body 3D anatomy model, study a labelled annotation set, and listen to the accompanying audio note.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#study">Skip to the study material</a>
+
+    <header class="masthead">
+        <p class="wordmark">Anatomy <span>/</span> Overview</p>
+        <p class="masthead__meta">Specimen set 01 · Interactive</p>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Regional &amp; systemic study</p>
+            <h1 id="page-title">The body,<br><em>layer by layer.</em></h1>
+            <p class="lede">
+                Rotate a complete 3D atlas in the panel below, or send it to full screen for a closer look.
+                Follow it with the labelled annotation set and the audio note underneath.
+            </p>
+
+            <dl class="facts">
+                <div class="facts__item">
+                    <dt>Model</dt>
+                    <dd>Full body, 3D</dd>
+                </div>
+                <div class="facts__item">
+                    <dt>Source</dt>
+                    <dd>ZygoteBody</dd>
+                </div>
+                <div class="facts__item">
+                    <dt>Notes</dt>
+                    <dd>Annotated set</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- 3D MODEL -->
+        <section class="model" aria-labelledby="model-title">
+            <div class="panel__bar">
+                <div class="panel__label">
+                    <span class="panel__index">01</span>
+                    <h2 id="model-title">Interactive model</h2>
+                </div>
+                <button id="fullscreenBtn" class="btn" type="button" aria-pressed="false" data-mode="enter">
+                    <span class="btn__icon" aria-hidden="true">
+                        <svg class="icon icon--enter" viewBox="0 0 16 16" focusable="false">
+                            <path d="M6 2H2v4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+                        </svg>
+                        <svg class="icon icon--exit" viewBox="0 0 16 16" focusable="false">
+                            <path d="M2 6h4V2M14 6h-4V2M14 10h-4v4M2 10h4v4" />
+                        </svg>
+                    </span>
+                    <span class="btn__text">Full screen</span>
+                </button>
+            </div>
+
+            <div id="modelContainer" class="model__stage">
+                <iframe src="https://www.zygotebody.com" title="Interactive 3D human anatomy model from ZygoteBody"
+                    allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen
+                    loading="lazy"></iframe>
+
+                <!-- Visible only while the panel is full screen, so there is always a way out -->
+                <div class="model__overlay">
+                    <p class="model__title">Interactive model — 3D anatomy</p>
+                    <button id="fullscreenExitBtn" class="btn btn--onDark" type="button">
+                        <span class="btn__icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 16 16" focusable="false">
+                                <path d="M2 6h4V2M14 6h-4V2M14 10h-4v4M2 10h4v4" />
+                            </svg>
+                        </span>
+                        <span>Exit full screen</span>
+                    </button>
+                </div>
+
+                <p class="model__hint">Drag to rotate · scroll to zoom</p>
+            </div>
+
+            <p class="panel__fallback">
+                Viewer not loading? <a href="https://www.zygotebody.com" target="_blank" rel="noopener noreferrer">Open
+                    ZygoteBody in a new tab</a>.
+                Scroll outside the viewer to move down the page.
+            </p>
+        </section>
+
+        <!-- ANNOTATIONS -->
+        <section class="notes" id="study" aria-labelledby="notes-title">
+            <div class="notes__text">
+                <div class="panel__label">
+                    <span class="panel__index">02</span>
+                    <h2 id="notes-title">Labelled annotation set</h2>
+                </div>
+                <p>
+                    A marked-up study sheet by <strong>Kendra Havens</strong>, embedded for side-by-side
+                    reference while you work through the 3D model.
+                </p>
+                <p class="notes__credit">
+                    <a class="link"
+                        href="https://annotate.net/user/Kendra-Havens/Untitled-007-7994?passid=88AF7010-702C-9D89-A9AD-14E7B864B408&embed=true"
+                        target="_blank" rel="noopener noreferrer">Open “Untitled 007” full size ↗</a>
+                </p>
+            </div>
+
+            <figure class="notes__embed">
+                <iframe
+                    src="https://annotate.net/user/Kendra-Havens/Untitled-007-7994?passid=88AF7010-702C-9D89-A9AD-14E7B864B408&embed=true"
+                    title="Annotated study sheet, Untitled 007, by Kendra Havens" allowfullscreen
+                    loading="lazy"></iframe>
+                <figcaption>
+                    Untitled 007 — Kendra Havens, via annotate.net
+                    <span class="figcaption__hint">
+                        Trouble loading? <a class="link"
+                            href="https://annotate.net/user/Kendra-Havens/Untitled-007-7994?passid=88AF7010-702C-9D89-A9AD-14E7B864B408&embed=true"
+                            target="_blank" rel="noopener noreferrer">Open the sheet in a new tab</a>
+                    </span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <div style="width:100%;height:100%;max-width:100%">
+            <div id="game"></div>
+        </div>
+       
+            <p class="audio__lede">A cool ringtone that if you want, you can download</p>
+            <audio class="audio__player" controls preload="metadata">
+                <source src="yo-phone-is-ringing-your-phone-was-ringing.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <p class="audio__note">
+                Placeholder track — replace <code>assets/ringtone-placeholder.mp3</code> with your own file to swap it.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Anatomy Overview · Study page</p>
+        <a class="link" href="#page-title">Back to top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
